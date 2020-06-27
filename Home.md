@@ -44,16 +44,103 @@ int CUBESIZE = 3;
 
 Its a 3x3 cube scaled by 80 and positioned at the center of  the canvas size
 
-640x580. I believe the processing is doing auto layout as we have not specified the 
+640x580. 640x480 is a better aspect ratio and also the standard. I believe the processing is doing auto layout as we have not specified the 
 
 size of our cube, just the scale factor. I measure the cube width as 320 pixels wide.
 
-The original size is therefore 1/80 * 320 = 4. The cube is 4 pixels wide initially but scaled by 80.
+The original size is therefore 1/80 * 320 = 4. The cube is 4 pixels wide initially but scaled by 80. The height is 292 which gives a width of 3. This agrees with the screen aspect ratio of 3/4.
+
+
+Screen Elements
+
+Now there are some buttons on the screen also there is a mouse listener whose coordinates are hardcoded.
+
+There is row of 3 pushbuttons. The starting coordinate is (0, 111) to (77, 29). There is also a buttonoffset.
+
+    int buttonOffset = 175;    
+
+The button positioning is done using
+
+          x1 = xo1 + buttNo * buttonOffset;
+          x2 = x1 + buttonWidth;
+
+          y1 = yo1;
+          y2 = yo2;
+
+The paint code adds a further translation
+        translate(111, 471, 0);
+
+The button text is also positioned as follows
+
+        int val1 = 12;
+        int val2 = 41;
+        if(this.buttonNo == 0) {
+            val1 = 12;
+            val2 = 41;
+        } else if(this.buttonNo == 1) {
+           val1 = 181;
+           val2 = 41;
+        } else {   
+           val1 = 354;
+           val2 = 41;
+        }
+    
+        text(btnText, val1, val2);  
+
+The mouse listener coordinates are
+
+  if(mouseX > pbstart.getX1() + 111 && mouseX <= pbstart.getX2() + 111 &&
+        mouseY  > pbstart.getY2() + 471 && mouseY <= pbstart.getY1() + 471) {
+       println("start pressed");
+       revolveCube = "start";     
+   }
+
+  if(mouseX > pbpause.getX1() + 111 && mouseX <= pbpause.getX2() + 111 &&
+        mouseY  > pbpause.getY2() + 471 && mouseY <= pbpause.getY1() + 471) {
+       println("pause pressed");
+       revolveCube = "pause";     
+   }
+
+
+  if(mouseX > pbstop.getX1() + 111 && mouseX <= pbstop.getX2() + 111 &&
+        mouseY  > pbstop.getY2() + 471 && mouseY <= pbstop.getY1() + 471) {
+       println("stop pressed");
+       revolveCube = "stop";     
+   }
+
+  if( (mouseX > cube.getCubeLeftXord() && mouseX <= cube.getCubeRightXord()) &&
+         (mouseY > cube.getCubeTopYord() && mouseY <= cube.getCubeBottomYord())     
+               )    
+           insideCubeBounds = true;  
+
+The last check above checks whether we are inside cube bounds.
+
+More hardcoded coordinates.
+
+class Frame used to draw overlay arrows.
+
+
+Solid cube
+
+Do we need this? Drawing faces that are not visible is against basic Graphics tenets. But Physics of the body will differ depending on whether the faces 
+
+are drawn or not. A hollow wheel rolls slowly down an inclined plane than a solid wheel of the same mass. Also it is easier to crush a tin can than a 
+
+can of tuna. In programming, we could hack this so we treat our cube as solid. But then how do we distinguish solid from a real hollow can? Point to
+
+ponder. The right thing to do would be to provide this but retain  the option of removing the unseen faces anytime necessary.
 
 
 
 
 
+
+
+
+
+
+
+ 
 
 
 
